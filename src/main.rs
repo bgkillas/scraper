@@ -162,7 +162,7 @@ async fn main() -> eyre::Result<()> {
     while !list.is_empty() {
         let n = list.remove(0);
         let url = format!(
-            "https://weebcentral.com/search/data?display_mode=Minimal+Display&limit=8&text={}",
+            "https://weebcentral.com/search/data?display_mode=Minimal+Display&limit=8&sort=Best+Match&order=Descending&official=Any&anime=Any&adult=Any&text={}",
             n.1.as_ref().unwrap_or(&n.0).replace(['-', ' '], "+")
         );
         let name = &n.0;
