@@ -5,7 +5,7 @@ use reqwest::header::{CONTENT_TYPE, HeaderValue};
 use reqwest::{Client, header};
 use std::cmp::{Ordering, PartialOrd};
 use std::collections::HashMap;
-use std::env::args;
+use std::env::{args, home_dir};
 use std::fs;
 use std::fs::File;
 use std::io::{Write, stdout};
@@ -18,6 +18,8 @@ const TS: u64 = 1000;
 async fn main() -> eyre::Result<()> {
     let mut args = args().collect::<Vec<String>>();
     args.remove(0);
+    let home_path = home_dir().unwrap().into_os_string();
+    let home = home_path.to_str().unwrap();
     let p1 = args
         .iter()
         .find_map(|l| {
@@ -27,7 +29,7 @@ async fn main() -> eyre::Result<()> {
                 None
             }
         })
-        .unwrap_or("/home/.li".to_string());
+        .unwrap_or(format!("{home}/.li"));
     let p1 = &p1;
     let p2 = args
         .iter()
@@ -38,7 +40,7 @@ async fn main() -> eyre::Result<()> {
                 None
             }
         })
-        .unwrap_or("/home/.p/".to_string());
+        .unwrap_or(format!("{home}/.p/"));
     let p2 = &p2;
     let p3 = args
         .iter()
@@ -49,7 +51,7 @@ async fn main() -> eyre::Result<()> {
                 None
             }
         })
-        .unwrap_or("/home/.m/".to_string());
+        .unwrap_or(format!("{home}/.m/"));
     let p3 = &p3;
     if !fs::exists(p1)? {
         fs::write(p1, Vec::new())?;
